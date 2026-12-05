@@ -1,6 +1,7 @@
 package com.upn.capacitaciones.api.pregunta.entity;
 
 import com.upn.capacitaciones.api.capacitacion.entity.Capacitacion;
+import com.upn.capacitaciones.api.modulo.entity.Modulo;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -18,10 +19,14 @@ public class Pregunta {
     @Column(name = "pregunta_id")
     private Long preguntaId;
 
-    // RELACIÓN PRINCIPAL: Muchas preguntas pertenecen a 1 Capacitación
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "capacitacion_id", nullable = false)
     private Capacitacion capacitacion;
+
+    // Si es NULL pertenece al Examen Final del curso; si tiene valor pertenece a la Práctica de ese Módulo
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "modulo_id")
+    private Modulo modulo;
 
     @Column(name = "enunciado", columnDefinition = "TEXT", nullable = false)
     private String enunciado;

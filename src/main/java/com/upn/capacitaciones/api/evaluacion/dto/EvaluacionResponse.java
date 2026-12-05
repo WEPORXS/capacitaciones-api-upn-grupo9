@@ -11,9 +11,14 @@ public class EvaluacionResponse {
 
     private Long evaluacionId;
     private Long capacitacionId;
+    private String codigoCapacitacion;
     private String tituloCapacitacion;
+    private Long creadorId;
+    private String nombreCreador;
+    private String destinatarioAsignado;
     private Long alumnoId;
     private String nombreAlumno;
+    private String emailAlumno;
     private Integer totalPreguntas;
     private Integer aciertos;
     private Double puntaje;

@@ -1,10 +1,14 @@
 package com.upn.capacitaciones.api.capacitacion.entity;
 
+import com.upn.capacitaciones.api.grupo.entity.Grupo;
 import com.upn.capacitaciones.api.perfil.entity.Perfil;
 import com.upn.capacitaciones.api.pregunta.entity.Pregunta;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "capacitacion")
@@ -52,4 +56,14 @@ public class Capacitacion {
     // RELACIÓN INVERSA: 1 Capacitación tiene muchas Preguntas
     @OneToMany(mappedBy = "capacitacion", cascade = CascadeType.ALL)
     private List<Pregunta> preguntas;
+
+    // RELACIÓN N:M REUTILIZABLE: 1 Capacitación puede asignarse a 1 o varios Grupos de Alumnos
+    @Builder.Default
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "capacitacion_grupo",
+            joinColumns = @JoinColumn(name = "capacitacion_id"),
+            inverseJoinColumns = @JoinColumn(name = "grupo_id")
+    )
+    private Set<Grupo> gruposAsignados = new LinkedHashSet<>();
 }

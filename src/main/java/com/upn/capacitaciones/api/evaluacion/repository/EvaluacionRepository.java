@@ -12,4 +12,8 @@ public interface EvaluacionRepository extends JpaRepository<Evaluacion, Long> {
     List<Evaluacion> findByAlumno_PerfilIdOrderByFechaEvaluacionDesc(Long perfilId);
 
     List<Evaluacion> findByCapacitacion_CapacitacionIdOrderByFechaEvaluacionDesc(Long capacitacionId);
+
+    List<Evaluacion> findByCapacitacion_Creador_PerfilIdOrderByFechaEvaluacionDesc(Long creadorId);
+
+    boolean existsByAlumno_PerfilIdAndCapacitacion_CapacitacionId(Long perfilId, Long capacitacionId);
 }

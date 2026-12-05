@@ -31,4 +31,8 @@ public class Perfil {
 
     @Column(name = "activo")
     private Boolean activo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "creado_por_id")
+    private Perfil creadoPor;
 }

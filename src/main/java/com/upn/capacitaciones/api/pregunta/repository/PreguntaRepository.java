@@ -10,4 +10,8 @@ import java.util.List;
 public interface PreguntaRepository extends JpaRepository<Pregunta, Long> {
 
     List<Pregunta> findByCapacitacion_CapacitacionIdAndActivoTrue(Long capacitacionId);
+
+    List<Pregunta> findByCapacitacion_CapacitacionIdAndModuloIsNullAndActivoTrue(Long capacitacionId);
+
+    List<Pregunta> findByModulo_ModuloIdAndActivoTrue(Long moduloId);
 }

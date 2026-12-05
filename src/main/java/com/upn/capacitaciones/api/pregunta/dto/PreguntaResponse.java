@@ -9,6 +9,7 @@ public class PreguntaResponse {
 
     private Long preguntaId;
     private Long capacitacionId;
+    private Long moduloId;
     private String enunciado;
     private String opcionA;
     private String opcionB;
