@@ -97,6 +97,7 @@ public class SecurityConfig {
                 }))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/**").permitAll()
+                        .requestMatchers("/api/v1/quiz/public/**", "/ws-quiz/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/archivos/**").permitAll()
                         .requestMatchers("/v3/api-docs", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/capacitaciones/**").hasAnyRole(
